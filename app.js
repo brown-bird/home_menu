@@ -146,7 +146,7 @@ const dishes = [
   { category: 'american', name: 'Burger Steaks with Rice, Deviled Eggs & Corn', image: 'assets/images/web/burger-steaks-rice-deviled-eggs-corncobb.JPG',
     desc: 'Thick burger steaks served over white rice with classic deviled eggs and a buttered corn cob.' },
   { category: 'american', name: 'Black Bean Burgers with Plantain Chips', image: 'assets/images/web/black-bean-burgers-plantain-chips.JPG',
-    desc: 'Seasoned black bean patties served alongside crispy fried plantain chips.' },
+    desc: 'House-made black bean burger on a bun with greens and melted cheese, served with crispy fried plantain chips.' },
   { category: 'american', name: 'Black Bean Patties over Rice with Potato Salad & Broccoli', image: 'assets/images/web/black-bean-patties-rice-potato-salad-broccoli.JPG',
     desc: 'House-made black bean patties over white rice with creamy potato salad and steamed broccoli.' },
   { category: 'asian', name: 'Fried Rice with Bang Bang Shrimp', image: 'assets/images/web/fried-rice-bang-bang-shrimp.JPG',
