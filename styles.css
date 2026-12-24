@@ -66,15 +66,6 @@ body::before {
 .hero::before { top: clamp(3.5rem, 8vw, 6rem); }
 .hero::after  { bottom: clamp(2.5rem, 6vw, 5rem); }
 
-.hero-eyebrow {
-  font-family: var(--font-ui);
-  font-size: .72rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1.25rem;
-}
-
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(4rem, 10vw, 8.5rem);
@@ -341,7 +332,6 @@ footer p {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero-eyebrow  { animation: fadeUp .6s ease both; }
 .hero-title    { animation: fadeUp .6s .1s ease both; }
 .hero-subtitle { animation: fadeUp .6s .2s ease both; }
 .hero-ornament { animation: fadeUp .6s .3s ease both; }
