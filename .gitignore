@@ -1,0 +1,8 @@
+# Full-size photos (the site uses the copies in assets/images/web)
+/photos/
+
+# Local notes for Claude Code
+/CLAUDE.md
+
+# macOS
+.DS_Store

@@ -13,7 +13,7 @@ Hosted on GitHub Pages.
 - [ ] Populate with initial menu items (photos, names, descriptions)
 
 ### Content
-- [ ] Add all menu item photos to `/assets/images/`
+- [ ] Add all menu item photos to `/assets/images/web/`
 - [ ] Write descriptions for each dish
 - [ ] Organize items by category (mains, sides)
 
@@ -33,7 +33,12 @@ Hosted on GitHub Pages.
 home_menu/
 ├── index.html
 ├── styles.css
+├── app.js            (dish list and page code)
+├── INCOMPLETE.md     (dishes waiting for a photo)
 ├── assets/
 │   └── images/
+│       └── web/      (photos the site uses)
+├── photos/           (full-size photos, not in git)
+│   └── originals/
 └── README.md
 ```
