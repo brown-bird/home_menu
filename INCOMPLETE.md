@@ -34,6 +34,7 @@ To finish one: add a web-sized photo to `assets/images/web/`, set the dish's `im
 - [ ] Steak à Poivre, Garlic Roasted Potatoes & Caprese
 - [ ] Fried Chicken Strips, Mac n' Cheese & Broccoli
 - [ ] Farmers Platter
+- [ ] Burger Steaks with Mac n' Cheese & Asparagus
 
 ## Fresh & Light
 
