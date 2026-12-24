@@ -2,7 +2,8 @@
 const CLICKABLE_CARDS = true; // set false to disable recipe detail views
 
 // ── Dish data ──────────────────────────────────────────────────────────────
-// To add a photo: set image to the file path, e.g. "assets/images/web/med-chicken.jpg"
+// Dishes with `image: null` are hidden from the menu and tracked in INCOMPLETE.md.
+// To add a photo (and show the dish): set image to the file path, e.g. "assets/images/web/med-chicken.jpg"
 // To add real recipe data: add `ingredients` and `steps` arrays to a dish object.
 const dishes = [
   // ── Mains ──
@@ -347,14 +348,17 @@ function toSlug(name) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+// Only dishes with a photo are shown; the rest are listed in INCOMPLETE.md
+const visibleDishes = dishes.filter(d => d.image);
+
 // Build slug → dish lookup map
 const dishBySlug = {};
-dishes.forEach(d => { dishBySlug[toSlug(d.name)] = d; });
+visibleDishes.forEach(d => { dishBySlug[toSlug(d.name)] = d; });
 
 // ── Render ─────────────────────────────────────────────────────────────────
 const root = document.getElementById('menu-root');
 
-const categories = [...new Set(dishes.map(d => d.category))];
+const categories = [...new Set(visibleDishes.map(d => d.category))];
 
 categories.forEach(cat => {
   const section = document.createElement('section');
@@ -372,7 +376,7 @@ categories.forEach(cat => {
 
   const grid = section.querySelector('.menu-grid');
 
-  dishes.filter(d => d.category === cat).forEach(dish => {
+  visibleDishes.filter(d => d.category === cat).forEach(dish => {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.category = cat;
@@ -417,6 +421,9 @@ window.addEventListener('scroll', () => {
 const filterBtns = document.querySelectorAll('.filter-btn');
 
 filterBtns.forEach(btn => {
+  // Hide filters for categories with nothing to show
+  btn.hidden = btn.dataset.filter !== 'all' && !categories.includes(btn.dataset.filter);
+
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
