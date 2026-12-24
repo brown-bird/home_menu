@@ -91,6 +91,8 @@ const dishes = [
     desc: 'A rich, indulgent pasta with crab meat and a light cream sauce. A special occasion dish.' },
   { category: 'pasta', name: 'Swedish Meatballs over Pasta', image: 'assets/images/web/swedish-meatballs-cobb-salad.jpeg',
     desc: 'Tender, creamy Swedish meatballs served over pasta with a caesar salad on the side.' },
+  { category: 'pasta', name: 'Clam Chowder Pasta', image: 'assets/images/web/clam-chowder-pasta.jpeg',
+    desc: 'Pasta shells in a creamy clam chowder sauce, topped with crispy bacon, parmesan, and fresh parsley.' },
   { category: 'mexican', name: 'Veggie Tostadas', image: null,
     desc: 'Crispy corn tostadas with seasoned beans, fresh vegetables, and a tangy crema.' },
   { category: 'fresh', name: 'Grilled Fish, Mashed Potatoes & Green Beans', image: 'assets/images/web/grilled-fish-mashed-potatoes-greenbeans.JPG',
@@ -127,6 +129,8 @@ const dishes = [
     desc: 'Crispy golden fried shrimp alongside creamy mashed potatoes and steamed broccoli.' },
   { category: 'spanish', name: 'Veggie Fideuà with Roasted Potatoes', image: 'assets/images/web/veggie-fideuau-roasted-pots.JPG',
     desc: 'Another round of the Spanish noodle classic, paired with crispy roasted potatoes instead of broccoli.' },
+  { category: 'american', name: 'German Sausage & Cabbage Plate', image: 'assets/images/web/sausage-cabbage-german-plate.jpeg',
+    desc: 'Browned sausage with cabbage, carrots, and peppers, served with rice, black beans, and a soft pretzel.' },
   { category: 'american', name: 'Tuna Sandwich', image: 'assets/images/web/tuna-sandwhich.JPG',
     desc: 'A good old-fashioned tuna salad sandwich. Simple, satisfying, and better than it has any right to be.' },
   { category: 'pasta', name: 'Broccoli Spaghetti with Garlic Shrimp', image: 'assets/images/web/broccoli-spaghetti-garlic-shrimp.jpeg',
@@ -149,7 +153,7 @@ const dishes = [
     desc: 'Charred shrimp over cilantro lime rice with black beans, corn, pico, and crema.' },
   { category: 'spanish', name: 'Shrimp Paella', image: 'assets/images/web/shrimp-paella.JPG',
     desc: 'A classic Spanish paella with saffron rice, tender shrimp, and a golden socarrat crust.' },
-  { category: 'southern', name: "Shrimp Po' Boy with Red Beans & Rice", image: 'assets/images/web/shrimp-po-boy-red-beans-rice.JPG',
+  { category: 'southern', name: "Shrimp Po' Boy with Red Beans & Rice", image: 'assets/images/web/shrimp-po-boy.jpeg',
     desc: "A New Orleans-style fried shrimp po' boy with all the dressings, alongside red beans and rice." },
   { category: 'pasta', name: '10-Minute Cherry Tomato Pasta', image: 'assets/images/web/10minute-cherry-tomato-pasta.jpeg',
     desc: 'A fast weeknight pasta with burst cherry tomatoes, garlic, and olive oil. On the table in ten minutes.' },
@@ -171,9 +175,9 @@ const dishes = [
     desc: 'Creamy, tangy coleslaw with a light hand on the dressing. The cool contrast to crispy fried things.' },
 ];
 
-// ── Filler recipe data ─────────────────────────────────────────────────────
-// Used until real recipes are added. Add `ingredients` and `steps` arrays
-// directly to a dish object above to override the filler for that dish.
+// ── Placeholder recipes ────────────────────────────────────────────────────
+// Dishes without real recipes show dad jokes instead. Add `ingredients` and
+// `steps` arrays to a dish object above to replace its placeholder.
 
 function strHash(s) {
   let h = 0;
@@ -181,180 +185,55 @@ function strHash(s) {
   return Math.abs(h);
 }
 
-const FILLER = {
-  pasta: {
-    ingredients: [
-      '1 lb pasta — do not break it in half or you will be judged',
-      '4 cloves garlic, minced with excessive confidence',
-      'A generous glug of olive oil (technical measurement)',
-      'Salt for the pasta water — more than you think, less than you fear',
-      'Parmesan, grated directly over the pot while narrating aloud',
-      '1 pinch red pepper flakes, to remind everyone you have opinions',
-      'The good olive oil, not the everyday one',
-      'Pasta water, reserved — do NOT pour this down the drain',
-      '1 small onion, diced while blaming something else for the tears',
-      'Whatever vegetables look guilty in the crisper drawer',
-      'A handful of fresh herbs, torn with theatrical flair',
-      'Black pepper, freshly cracked over someone\'s shoulder',
-    ],
-    steps: [
-      'Bring a large pot of water to a rolling boil. Season it like the ocean — generously, fearlessly.',
-      'Cook pasta 2 minutes less than the box says. The box is lying to you.',
-      'Warm olive oil in a wide pan over medium heat. Let it settle in and think about its life choices.',
-      'Add garlic. Do not walk away. This is the most important 90 seconds of your evening.',
-      'Toss everything together with a splash of pasta water until a glossy sauce forms that coats the back of a spoon and your shirt.',
-      'Taste. Adjust salt. If still bland, add garlic. Reflect on your choices. Repeat.',
-      'Serve in warm bowls. Add more parmesan than seems reasonable. You made the right call.',
-    ],
-  },
-  rice: {
-    ingredients: [
-      '2 cups long-grain rice, rinsed until the water runs clear (this is non-negotiable)',
-      '1 onion, diced — the holy trinity starts here',
-      '3 cloves garlic, because less would be a waste of your time',
-      'Broth, not water. Never water.',
-      '1 can tomatoes, crushed by hand for maximum drama',
-      'Smoked paprika — the secret everyone pretends they don\'t know about',
-      'Bay leaf, added with ceremony, removed without fanfare',
-      'Salt, at every stage — this is the way',
-      'A splash of white wine because you opened the bottle anyway',
-      'Saffron if you\'re feeling fancy, turmeric if you\'re feeling practical',
-      'Whatever protein needs to stop taking up space in the fridge',
-      'Fresh parsley for the garnish no one asked for but everyone appreciates',
-    ],
-    steps: [
-      'Toast the rice in a dry pan until it smells nutty and slightly threatening.',
-      'Sauté onion and garlic until soft and golden. Your home should smell extraordinary right now.',
-      'Add tomatoes and cook until they surrender and become a sauce.',
-      'Pour in broth at a 2:1 ratio to rice. Add your seasonings. Stir once with conviction.',
-      'Bring to a boil, then drop to the lowest simmer your stove can manage. Cover and do not lift the lid.',
-      'After 18 minutes, remove from heat. Let it steam, covered, for another 5. Patience is a virtue and also a cooking technique.',
-      'Fluff with a fork. Taste. Season. Serve immediately and accept compliments graciously.',
-    ],
-  },
-  fried: {
-    ingredients: [
-      '1.5 lbs protein of choice, patted dry — moisture is the enemy of crunch',
-      'Buttermilk, enough to submerge everything — this is the brine that makes champions',
-      '2 cups flour, seasoned aggressively',
-      'Cornmeal, for texture and Southern credibility',
-      'Garlic powder, onion powder, paprika — the holy trinity of the fry station',
-      'Cayenne — add more than you plan to, then add a little more',
-      'Oil for frying, enough to be mildly concerning',
-      'Salt, applied immediately after frying while you still can',
-      '1 egg, beaten into the buttermilk to help the crust commit',
-      'Hot sauce for serving — Tabasco, Crystal, or the one your dad swears by',
-      'Lemon wedges, technically optional, actually mandatory',
-      'Paper towels, a wire rack, and quiet confidence',
-    ],
-    steps: [
-      'Soak protein in buttermilk for at least 1 hour. Overnight is better. Today is a great day to plan ahead.',
-      'Season the flour with everything in the spice cabinet that seems like a good idea.',
-      'Heat oil to 350°F. Use a thermometer. This is not a guessing situation.',
-      'Dredge the protein in seasoned flour, press it in, let the excess fall away dramatically.',
-      'Fry in batches — do not crowd the pan unless you enjoy soggy disappointments.',
-      'Drain on a wire rack. Salt immediately. Do not skip this step or you will think about it later.',
-      'Serve hot. Provide extra hot sauce. Accept that this was a great decision.',
-    ],
-  },
-  meat: {
-    ingredients: [
-      '2 lbs beef — the cut matters, so pick something you\'d be willing to apologize for the price of',
-      'Kosher salt, enough to season generously on all sides',
-      'Black pepper, coarsely cracked — don\'t use the pre-ground stuff today',
-      'Butter, 2 tablespoons, for basting (this is the secret)',
-      'Garlic cloves, smashed but still intact, added to the pan',
-      'Fresh thyme or rosemary — a sprig is sufficient, more is theatrical',
-      'Neutral oil with a high smoke point — save the good olive oil for the end',
-      'A splash of Worcestershire because your grandmother knew something',
-      'Shallot, thinly sliced for the pan sauce you\'ll make from the fond',
-      'Red wine or beef broth for deglazing — never let good fond go to waste',
-      'Dijon mustard, 1 tsp, for the sauce — it disappears but you\'d notice if it was gone',
-      'Rest time: this is an ingredient. Non-negotiable.',
-    ],
-    steps: [
-      'Pat meat completely dry. Season liberally with salt and pepper on all sides. Let it rest at room temperature for 30 minutes while you build anticipation.',
-      'Heat a cast iron pan until it\'s hot enough to make you nervous. Add oil. Wait for it to shimmer.',
-      'Sear without moving. Resist the urge. The crust forms when you leave it alone. 3–4 minutes per side.',
-      'Add butter, garlic, and herbs. Tilt the pan and baste the meat repeatedly. This is the best part.',
-      'Remove from pan. Rest on a cutting board, tented loosely with foil, for at least 5 minutes. The juices need to think this through.',
-      'Deglaze the pan with wine or broth. Scrape up every bit of fond. Add shallots. Reduce by half. Finish with butter.',
-      'Slice against the grain. Serve with the pan sauce. Try to look like you weren\'t nervous the whole time.',
-    ],
-  },
-  soup: {
-    ingredients: [
-      'Onion, carrot, celery — the holy trinity, chopped with the energy of someone with a plan',
-      'Garlic, 4 cloves minimum — this is soup, not timidity',
-      'Good broth — homemade if you have it, store-bought if you\'re honest about your life',
-      'A can of tomatoes, staring at you from the pantry, waiting to be useful',
-      'Beans, lentils, or whatever sad vegetable needs a purpose today',
-      'A parmesan rind lurking in the back of the fridge — add it now',
-      'Bay leaves (2) — mysterious, important, not to be eaten',
-      'Olive oil, the everyday bottle this time',
-      'Salt, added in stages like you\'ve done this before',
-      'Pepper, to taste — and then a little more',
-      'Fresh herbs, because this deserves to look like you tried',
-      'Crusty bread, which is not in the soup but is absolutely part of the recipe',
-    ],
-    steps: [
-      'Heat olive oil in a large pot over medium heat. Add onion, carrot, and celery. Cook until soft and starting to smell like something worth eating.',
-      'Add garlic. Stir. The kitchen smells good now. Everything is going to be fine.',
-      'Add tomatoes and cook for a few minutes until they stop being raw and start being sauce-adjacent.',
-      'Add broth, beans, parmesan rind, bay leaves, and whatever protein or vegetable you\'re working with. Bring to a boil.',
-      'Reduce heat and simmer for at least 30 minutes. Longer is better. This is the kind of patience that pays off.',
-      'Taste. Season. Remove bay leaves and parmesan rind. If anyone asks what makes it so good, you can tell them or you can let it remain a mystery.',
-      'Ladle into bowls. Drizzle with olive oil. Serve with bread. Eat something warm.',
-    ],
-  },
-  default: {
-    ingredients: [
-      'Main ingredient — the hero of this plate, treat it accordingly',
-      'Olive oil, which makes most things better and all things possible',
-      'Garlic (always garlic — this is not up for debate)',
-      'Salt, applied at every stage of cooking like a refrain',
-      'Something acidic: lemon juice, vinegar, or a squeeze of lime — this brightens everything',
-      'An onion, which will make you cry briefly and reward you abundantly',
-      'Fresh herbs, torn not chopped, because you watched a cooking show once',
-      'Black pepper, ground fresh, cracked over the top with ceremony',
-      'A pat of butter at the end — the finishing touch that the recipe might not mention but always means',
-      'Something crunchy for contrast: toasted nuts, crispy shallots, or bread crumbs',
-      'A splash of something liquid: wine, broth, or the pasta water you didn\'t throw away',
-      'Parmesan or some other aged hard cheese, because the answer is almost always yes',
-    ],
-    steps: [
-      'Prep everything before you start cooking. Mise en place is a fancy way of saying "stop panicking mid-recipe."',
-      'Heat your pan properly before adding anything to it. A cold pan is a sad pan.',
-      'Season early, season often. Taste as you go. Trust your instincts, then verify.',
-      'Don\'t overcrowd the pan. Give things space to brown instead of steam. Crowding is the enemy of caramelization.',
-      'When it smells done, it probably is. When it looks done, give it one more minute. When it\'s one minute past that, plate it.',
-      'Let everything rest a moment before serving. Good things take a breath before they arrive.',
-      'Finish with the good olive oil, fresh herbs, and something acidic. These three things fix almost everything.',
-    ],
-  },
-};
-
-function getFillerBucket(dish) {
-  const n = dish.name.toLowerCase();
-  if (/pasta|spaghetti|fideua|fideu|noodle|ramen|alfredo/.test(n)) return 'pasta';
-  if (/rice|paella|arroz|jambalaya|burrito|bowl|chimichanga/.test(n)) return 'rice';
-  if (/fried|crispy|catfish|halibut|fish|chips|po.boy|taco|tostada/.test(n)) return 'fried';
-  if (/burger|steak|chop|meatball|carne|roast beef|five guys/.test(n)) return 'meat';
-  if (/soup|chili|zuppa|minestrone|broccoli cheddar/.test(n)) return 'soup';
-  return 'default';
-}
+const DAD_JOKES = [
+  "What do you call a fake noodle? An impasta.",
+  "What do you call cheese that isn't yours? Nacho cheese.",
+  "Why did the tomato blush? It saw the salad dressing.",
+  "Why don't eggs tell jokes? They'd crack each other up.",
+  "What does a nosy pepper do? It gets jalapeño business.",
+  "Why did the coffee file a police report? It got mugged.",
+  "What do you call a sad strawberry? A blueberry.",
+  "Why shouldn't you tell secrets in a cornfield? Too many ears.",
+  "What did the baby corn say to the mama corn? \"Where's pop corn?\"",
+  "Why did the cookie go to the doctor? It felt crummy.",
+  "What do you call a cow with no legs? Ground beef.",
+  "What do you call a cow with two legs? Lean beef.",
+  "Why don't oysters share their pearls? They're shellfish.",
+  "What's a pretzel's favorite dance? The twist.",
+  "How do you fix a broken pizza? With tomato paste.",
+  "I had a joke about pizza, but it was too cheesy.",
+  "Why did the banana go to the doctor? It wasn't peeling well.",
+  "What kind of nut has no shell? A doughnut.",
+  "What did the hot dog say when it crossed the finish line? \"I'm the wiener!\"",
+  "Why did the mushroom get invited to every party? He's a fungi.",
+  "What do you call a bear with no teeth? A gummy bear.",
+  "Why did the bakers work so late? They kneaded the dough.",
+  "What's the best thing to put into a pie? Your teeth.",
+  "What did one plate say to the other? \"Dinner's on me.\"",
+  "Why did the scarecrow win an award? He was outstanding in his field.",
+  "How does a penguin build its house? Igloos it together.",
+  "What do you get when you cross a snowman and a vampire? Frostbite.",
+  "Why can't your nose be 12 inches long? Because then it would be a foot.",
+  "I used to hate facial hair, but then it grew on me.",
+  "I'm reading a book about anti-gravity. I can't put it down.",
+  "What do you call a fish with no eyes? A fsh.",
+  "Why did the bicycle fall over? It was two-tired.",
+  "What time did the man go to the dentist? Tooth-hurty.",
+  "Dad, can you put my shoes on? No, I don't think they'll fit me.",
+  "\"I'm hungry.\" Hi Hungry, I'm Dad.",
+  "Did you hear about the restaurant on the moon? Great food, no atmosphere.",
+  "What do you call a pile of cats? A meow-ntain.",
+  "Why did the math book look so sad? It had too many problems.",
+  "What do lawyers wear to court? Lawsuits.",
+  "Want to hear a joke about construction? I'm still working on it.",
+];
 
 function getRecipeData(dish) {
-  if (dish.ingredients && dish.steps) return dish;
-  const bucket = FILLER[getFillerBucket(dish)];
-  const h = strHash(dish.name);
-  const ing = bucket.ingredients;
-  const stp = bucket.steps;
-  const iStart = h % ing.length;
-  const sStart = h % stp.length;
-  const ingredients = Array.from({ length: 7 }, (_, i) => ing[(iStart + i) % ing.length]);
-  const steps       = Array.from({ length: 5 }, (_, i) => stp[(sStart + i) % stp.length]);
-  return { ...dish, ingredients, steps };
+  if (dish.ingredients && dish.steps) return { ...dish, isPlaceholder: false };
+  // Same dish always gets the same jokes, with no repeats on the page
+  const start = strHash(dish.name);
+  const jokes = Array.from({ length: 9 }, (_, i) => DAD_JOKES[(start + i) % DAD_JOKES.length]);
+  return { ...dish, ingredients: jokes.slice(0, 5), steps: jokes.slice(5), isPlaceholder: true };
 }
 
 // ── Slug utility ───────────────────────────────────────────────────────────
@@ -475,6 +354,10 @@ function showRecipe(dish) {
     .map(i => `<li>${i}</li>`)
     .join('');
 
+  const noteHtml = data.isPlaceholder
+    ? '<p class="recipe-placeholder-note">Real recipe coming soon. Until then, please enjoy these dad jokes.</p>'
+    : '';
+
   const stepsHtml = data.steps
     .map(s => `<li>${s}</li>`)
     .join('');
@@ -492,6 +375,7 @@ function showRecipe(dish) {
       <div class="recipe-back-row">
         <button class="recipe-back-btn" id="recipeBackBtn">← Back to Menu</button>
       </div>
+      ${noteHtml}
       <div class="recipe-body">
         <section class="recipe-ingredients">
           <h2 class="recipe-section-heading">Ingredients</h2>

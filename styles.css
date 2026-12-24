@@ -496,6 +496,16 @@ footer p {
   border-bottom: 1px solid var(--border);
 }
 
+/* ── Placeholder note (dishes without a real recipe) ── */
+.recipe-placeholder-note {
+  font-family: var(--font-body);
+  font-style: italic;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--rust);
+  padding: .25rem 0 .25rem 1rem;
+  margin-bottom: 2.5rem;
+}
+
 /* ── Ingredients list ── */
 .ingredient-list {
   list-style: none;
