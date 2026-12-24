@@ -254,6 +254,13 @@ const visibleDishes = dishes.filter(d => d.image);
 const dishBySlug = {};
 visibleDishes.forEach(d => { dishBySlug[toSlug(d.name)] = d; });
 
+// ── Search text ────────────────────────────────────────────────────────────
+// Ignore case, accents, and punctuation, so "fideua" finds "Fideuà"
+function normalize(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase()
+    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 // ── Render ─────────────────────────────────────────────────────────────────
 const root = document.getElementById('menu-root');
 
@@ -278,6 +285,7 @@ sections.forEach(({ id: cat, label }) => {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.category = cat;
+    card.dataset.search = normalize(`${dish.name} ${dish.desc} ${label}`);
 
     const photoContent = dish.image
       ? `<img src="${dish.image}" alt="${dish.name}" loading="lazy">`
@@ -315,7 +323,7 @@ window.addEventListener('scroll', () => {
   scrollTopBtn.classList.toggle('visible', window.scrollY > 300);
 }, { passive: true });
 
-// ── Category filter ────────────────────────────────────────────────────────
+// ── Search and section filter ────────────────────────────────────────────────────────
 const filterBar = document.querySelector('.filter-bar');
 sections.forEach(({ id, label }) => {
   const btn = document.createElement('button');
@@ -326,17 +334,51 @@ sections.forEach(({ id, label }) => {
 });
 
 const filterBtns = document.querySelectorAll('.filter-btn');
+const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+
+const searchInput = document.getElementById('searchInput');
+const searchStatus = document.getElementById('searchStatus');
+
+// Show dishes that are in the chosen section and contain every search word
+function applyFilters() {
+  const activeBtn = document.querySelector('.filter-btn.active');
+  const filter = activeBtn.dataset.filter;
+  const query = searchInput.value.trim();
+  const words = normalize(query).split(' ').filter(Boolean);
+  let count = 0;
+
+  root.classList.add('is-filtering');
+
+  document.querySelectorAll('.menu-section').forEach(sec => {
+    const inSection = filter === 'all' || sec.dataset.category === filter;
+    let shown = 0;
+    sec.querySelectorAll('.card').forEach(card => {
+      const match = inSection && words.every(w => card.dataset.search.includes(w));
+      card.style.display = match ? '' : 'none';
+      if (match) shown++;
+    });
+    sec.style.display = shown ? '' : 'none';
+    count += shown;
+  });
+
+  const where = filter === 'all' ? '' : ` in ${activeBtn.textContent}`;
+  searchStatus.textContent = !query ? ''
+    : count ? `${count} ${count === 1 ? 'dish' : 'dishes'}${where}`
+    : `No dishes match “${query}”${where}`;
+}
+
+searchInput.addEventListener('input', applyFilters);
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchInput.blur(); // closes the phone keyboard
+  if (e.key === 'Escape') { searchInput.value = ''; applyFilters(); }
+});
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.dataset.filter;
-
-    document.querySelectorAll('.menu-section').forEach(sec => {
-      sec.style.display = (filter === 'all' || sec.dataset.category === filter) ? '' : 'none';
-    });
+    // Clicking the selected section again goes back to All
+    const next = btn.classList.contains('active') ? allBtn : btn;
+    filterBtns.forEach(b => b.classList.toggle('active', b === next));
+    applyFilters();
   });
 });
 
@@ -344,6 +386,7 @@ filterBtns.forEach(btn => {
 const recipeView = document.getElementById('recipe-view');
 const menuElements = () => [
   document.querySelector('.hero'),
+  document.querySelector('.search-bar'),
   document.querySelector('.filter-bar'),
   document.getElementById('menu-root'),
   document.querySelector('footer'),
