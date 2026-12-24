@@ -1,4 +1,4 @@
-/* Southern rustic theme: a painted front porch */
+/* Southern diner theme: painted beadboard, enamel signs, and gingham */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -6,15 +6,19 @@
   --whitewash: #F0F2ED;
   --enamel:    #FFFFFF;
   --rim:       #2C4660;  /* enamelware blue */
-  --barn:      #8F2A20;
-  --beam:      #54382A;
+  --barn:      #A3261D;
   --iron:      #2A2926;
   --iron-soft: #55524B;
 
   --font-display: 'Bevan', Rockwell, Georgia, serif;
   --font-body:    'Zilla Slab', Rockwell, Georgia, serif;
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='280'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .16' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .15 0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Crect width='800' height='280' filter='url(%23g)'/%3E%3C/svg%3E");
+  --tile: 28px;
+  --gingham:
+    linear-gradient(to right, rgba(163,38,29,.62) 50%, transparent 50%) 50% 0 / var(--tile) var(--tile),
+    linear-gradient(to bottom, rgba(163,38,29,.62) 50%, transparent 50%) 0 0 / var(--tile) var(--tile),
+    #fff;
+
   --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='560'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .3' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .42 -.14'/%3E%3C/filter%3E%3Crect width='1100' height='560' filter='url(%23g)'/%3E%3C/svg%3E");
   --worn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='400'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .3' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.75'/%3E%3C/filter%3E%3Crect width='700' height='400' filter='url(%23w)'/%3E%3C/svg%3E");
 }
@@ -39,7 +43,7 @@ body {
 
 /* ── Porch: beadboard behind the title, search, and filters ── */
 .porch {
-  min-height: 52px;
+  min-height: 90px;
   margin-bottom: 3.5rem;
   background:
     repeating-linear-gradient(to right,
@@ -47,23 +51,41 @@ body {
       rgba(42,70,90,.16) 52px 53px, transparent 53px 58px),
     var(--haint);
   position: relative;
-  padding-bottom: 18px;
+  padding-bottom: 62px;
   box-shadow: 0 5px 0 rgba(42,41,38,.2);
 }
-/* the beam under the porch ceiling */
+/* gingham cafe-curtain band */
 .porch::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 18px;
-  background: var(--grain), var(--beam);
+  height: 62px;
+  background: var(--gingham);
+  background-origin: padding-box;
+  border: solid var(--rim);
+  border-width: 3px 0;
 }
 
-.hero { padding: clamp(3rem, 7vw, 5.5rem) 1.5rem 2.25rem; text-align: center; }
+.hero { padding: clamp(2.25rem, 5vw, 3.75rem) 1.25rem 2.25rem; text-align: center; }
+/* the headline as an enamel sign, bolted to the wall */
+.hero-label {
+  position: relative;
+  display: inline-block;
+  padding: clamp(1.7rem, 3.6vw, 2.6rem) clamp(1.9rem, 6.5vw, 5.25rem) clamp(1.5rem, 3vw, 2.1rem);
+  border: 6px solid var(--rim);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle, var(--rim) 4px, transparent 4.8px) 12px 12px / 12px 12px no-repeat,
+    radial-gradient(circle, var(--rim) 4px, transparent 4.8px) calc(100% - 12px) 12px / 12px 12px no-repeat,
+    radial-gradient(circle, var(--rim) 4px, transparent 4.8px) 12px calc(100% - 12px) / 12px 12px no-repeat,
+    radial-gradient(circle, var(--rim) 4px, transparent 4.8px) calc(100% - 12px) calc(100% - 12px) / 12px 12px no-repeat,
+    var(--enamel);
+  box-shadow: 0 6px 0 rgba(42,41,38,.22);
+}
 .hero-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(3rem, 9.5vw, 7.5rem);
+  font-size: clamp(2.3rem, 7.6vw, 5.75rem);
   line-height: 1.02;
   color: var(--barn);
   -webkit-mask: var(--worn) center / 700px 400px;
@@ -71,11 +93,10 @@ body {
 }
 .hero-title em { font-style: normal; }
 .hero-subtitle {
-  margin-top: 1.1rem;
+  margin-top: .7rem;
   font-size: clamp(1.2rem, 2.4vw, 1.5rem);
   font-weight: 500;
 }
-.hero-ornament { display: none; }
 
 /* ── Search ── */
 .search-bar { max-width: 508px; margin: 0 auto; padding: 0 1.5rem 1.25rem; text-align: center; }
@@ -121,12 +142,18 @@ body {
 /* ── Sections ── */
 .menu-section { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem) 4.5rem; }
 .section-header { margin-bottom: 1.5rem; }
+/* section names as red enamel signs */
 .section-title {
+  display: inline-block;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.15;
-  color: var(--rim);
+  color: #fff;
+  background: var(--barn);
+  border-radius: 12px;
+  padding: .5rem 1.1rem .45rem;
+  box-shadow: inset 0 0 0 3px var(--barn), inset 0 0 0 5px #fff;
 }
 .section-rule { display: none; }
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1.75rem 1.5rem; }
@@ -152,7 +179,7 @@ body {
 }
 
 /* ── Footer ── */
-footer { background: var(--beam); color: #fff; text-align: center; padding: 1.75rem 1.5rem; font-weight: 500; }
+footer { background: var(--barn); color: #fff; text-align: center; padding: 1.75rem 1.5rem; font-weight: 500; }
 
 .scroll-top {
   position: fixed;
