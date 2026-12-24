@@ -132,6 +132,8 @@ body::before {
 }
 
 .search-input {
+  -webkit-appearance: none; /* drop Safari's built-in rounded search style */
+  appearance: none;
   width: 100%;
   font-family: var(--font-body);
   font-size: 1rem; /* 16px keeps iOS from zooming in on focus */
