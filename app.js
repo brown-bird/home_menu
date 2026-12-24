@@ -1,147 +1,161 @@
 // ── Feature flags ──────────────────────────────────────────────────────────
 const CLICKABLE_CARDS = true; // set false to disable recipe detail views
 
+// ── Menu sections ──────────────────────────────────────────────────────────
+// Sections and filter buttons appear in this order. Each dish's `category` is
+// one of these ids; sections with no visible dishes are left out.
+const SECTIONS = [
+  { id: 'southern', label: 'Southern & Cajun' },
+  { id: 'spanish',  label: 'Spanish Table' },
+  { id: 'mexican',  label: 'Mexican Night' },
+  { id: 'pasta',    label: 'Pasta & Pizza' },
+  { id: 'asian',    label: 'Asian-Inspired' },
+  { id: 'american', label: 'American Comfort' },
+  { id: 'fresh',    label: 'Fresh & Light' },
+  { id: 'sides',    label: 'Sides' },
+];
+
 // ── Dish data ──────────────────────────────────────────────────────────────
 // Dishes with `image: null` are hidden from the menu and tracked in INCOMPLETE.md.
 // To add a photo (and show the dish): set image to the file path, e.g. "assets/images/web/med-chicken.jpg"
 // To add real recipe data: add `ingredients` and `steps` arrays to a dish object.
 const dishes = [
   // ── Mains ──
-  { category: 'mains', name: 'Mediterranean Chicken Plate', image: 'assets/images/web/med-chicken-plate.jpeg',
+  { category: 'fresh', name: 'Mediterranean Chicken Plate', image: 'assets/images/web/med-chicken-plate.jpeg',
     desc: 'Grilled herb chicken over a potato bowl with Greek salad, olives, and tzatziki. Our most-requested weeknight dinner.' },
-  { category: 'mains', name: 'Asian Steak with Rice Noodles & Sweet Chili Sauce', image: 'assets/images/web/asian-steak-rice-noodles.jpeg',
+  { category: 'asian', name: 'Asian Steak with Rice Noodles & Sweet Chili Sauce', image: 'assets/images/web/asian-steak-rice-noodles.jpeg',
     desc: 'Thinly sliced steak over cold rice noodles with crisp vegetables and a tangy sweet chili drizzle.' },
-  { category: 'mains', name: "Evelyn's Favorite Pasta", image: 'assets/images/web/evelyns-pasta.jpeg',
+  { category: 'pasta', name: "Evelyn's Favorite Pasta", image: 'assets/images/web/evelyns-pasta.jpeg',
     desc: 'The pasta Evelyn asks for every time. A family classic with a sauce that gets better the longer it simmers.' },
-  { category: 'mains', name: 'Super Chicken Salad', image: 'assets/images/web/super-chicken-salad.JPG',
+  { category: 'fresh', name: 'Super Chicken Salad', image: 'assets/images/web/super-chicken-salad.JPG',
     desc: 'A hearty grilled chicken salad loaded with fresh vegetables and house dressing. Clean, filling, and endlessly satisfying.' },
-  { category: 'mains', name: 'Jambalaya', image: 'assets/images/web/jambalaya.jpeg',
+  { category: 'southern', name: 'Jambalaya', image: 'assets/images/web/jambalaya.jpeg',
     desc: 'A rich, smoky one-pot of sausage, shrimp, rice, and the holy trinity. Louisiana comfort in a bowl.' },
-  { category: 'mains', name: 'Detroit Style Pizza', image: null,
+  { category: 'pasta', name: 'Detroit Style Pizza', image: null,
     desc: 'Thick, square, and unapologetically crispy on the bottom. Loaded with toppings and baked in a well-oiled pan.' },
-  { category: 'mains', name: 'Burger Steaks with Baked Potato & Coleslaw', image: 'assets/images/web/burger-steaks-b-potato-coleslaw.jpeg',
+  { category: 'american', name: 'Burger Steaks with Baked Potato & Coleslaw', image: 'assets/images/web/burger-steaks-b-potato-coleslaw.jpeg',
     desc: 'Thick, pan-seared burger steaks with a loaded baked potato and crisp homemade coleslaw. A weekend staple.' },
-  { category: 'mains', name: 'Veggie Chili & Cornbread', image: 'assets/images/web/veggie-chilli.jpeg',
+  { category: 'southern', name: 'Veggie Chili & Cornbread', image: 'assets/images/web/veggie-chilli.jpeg',
     desc: 'Hearty, spiced vegetable chili served alongside golden skillet cornbread. Perfect for a cold evening.' },
-  { category: 'mains', name: "Pork Chops with Mac n' Cheese & Broccoli", image: 'assets/images/web/pork-chops-mac.jpeg',
+  { category: 'american', name: "Pork Chops with Mac n' Cheese & Broccoli", image: 'assets/images/web/pork-chops-mac.jpeg',
     desc: 'Pan-seared pork chops with creamy macaroni and cheese and steamed broccoli. Simple and satisfying.' },
-  { category: 'mains', name: 'Fried Shrimp, Baked Potato & Coleslaw', image: 'assets/images/web/fried-shrimp-bpotato-coleslaw.JPG',
+  { category: 'american', name: 'Fried Shrimp, Baked Potato & Coleslaw', image: 'assets/images/web/fried-shrimp-bpotato-coleslaw.JPG',
     desc: 'Crispy golden shrimp alongside a loaded baked potato and creamy homemade coleslaw.' },
-  { category: 'mains', name: 'Steak Fajitas', image: null,
+  { category: 'mexican', name: 'Steak Fajitas', image: null,
     desc: 'Sizzling marinated skirt steak with peppers and onions, served with warm tortillas, rice, and beans.' },
-  { category: 'mains', name: 'Chicken Fajitas', image: null,
+  { category: 'mexican', name: 'Chicken Fajitas', image: null,
     desc: 'Juicy marinated chicken strips with peppers and onions, served with rice, beans, and all the fixings.' },
-  { category: 'mains', name: 'Chicken Caesar Wraps', image: null,
+  { category: 'fresh', name: 'Chicken Caesar Wraps', image: null,
     desc: 'Grilled chicken, crisp romaine, and parmesan wrapped in a toasted flour tortilla. Quick and always good.' },
-  { category: 'mains', name: 'Zuppa Toscana', image: null,
+  { category: 'american', name: 'Zuppa Toscana', image: null,
     desc: 'A creamy, spiced Italian soup with sausage, kale, and potatoes. Served with warm bread.' },
-  { category: 'mains', name: 'Jalapeño Salsa Grilled Steak with Rice', image: null,
+  { category: 'mexican', name: 'Jalapeño Salsa Grilled Steak with Rice', image: null,
     desc: 'Grilled steak served over white rice with a bright, smoky jalapeño salsa.' },
-  { category: 'mains', name: 'Carne Asada Fries', image: 'assets/images/web/carne-asada-fries.jpeg',
+  { category: 'mexican', name: 'Carne Asada Fries', image: 'assets/images/web/carne-asada-fries.jpeg',
     desc: 'A California classic — crispy fries topped with grilled carne asada, cheese, guacamole, and sour cream.' },
-  { category: 'mains', name: 'Minestrone Soup & Grilled Cheese', image: null,
+  { category: 'american', name: 'Minestrone Soup & Grilled Cheese', image: null,
     desc: 'A thick, vegetable-packed Italian minestrone alongside a perfectly golden grilled cheese sandwich.' },
-  { category: 'mains', name: 'Super Steak Salad', image: 'assets/images/web/super-steak-salad.jpeg',
+  { category: 'fresh', name: 'Super Steak Salad', image: 'assets/images/web/super-steak-salad.jpeg',
     desc: 'Sliced grilled steak over a generous salad with bold toppings and a tangy dressing.' },
-  { category: 'mains', name: 'NY Style Pizza', image: 'assets/images/web/pizza.jpeg',
+  { category: 'pasta', name: 'NY Style Pizza', image: 'assets/images/web/pizza.jpeg',
     desc: 'New York-style pizza with a thin, foldable crust. Classic pepperoni and sausage, or whatever the night calls for.' },
-  { category: 'mains', name: 'Veggie Fideua', image: 'assets/images/web/fideaua-brocolli-roasted-potatoes.jpeg',
+  { category: 'spanish', name: 'Veggie Fideua', image: 'assets/images/web/fideaua-brocolli-roasted-potatoes.jpeg',
     desc: 'A Spanish noodle dish cooked like paella, packed with vegetables and finished in the oven.' },
-  { category: 'mains', name: 'Broccoli Spaghetti', image: 'assets/images/web/broccoli-spaghetti.JPG',
+  { category: 'pasta', name: 'Broccoli Spaghetti', image: 'assets/images/web/broccoli-spaghetti.JPG',
     desc: 'Simple, garlicky spaghetti tossed with roasted broccoli and parmesan. A quick weeknight win.' },
-  { category: 'mains', name: 'Veggie Spaghetti', image: 'assets/images/web/veggie-spaghetti.JPG',
+  { category: 'pasta', name: 'Veggie Spaghetti', image: 'assets/images/web/veggie-spaghetti.JPG',
     desc: 'Spaghetti with green zucchini, red bell peppers, and white onions.' },
-  { category: 'mains', name: 'Spaghetti & Meatballs with Caesar Salad', image: null,
+  { category: 'pasta', name: 'Spaghetti & Meatballs with Caesar Salad', image: null,
     desc: 'Classic Sunday spaghetti with hand-rolled meatballs and a caesar salad alongside.' },
-  { category: 'mains', name: 'Arroz Caldoso', image: 'assets/images/web/arroz-caldoso.JPG',
+  { category: 'spanish', name: 'Arroz Caldoso', image: 'assets/images/web/arroz-caldoso.JPG',
     desc: 'A Spanish soupy rice dish — somewhere between paella and risotto, deeply savory and warming.' },
-  { category: 'mains', name: 'Broccoli Cheddar Soup', image: null,
+  { category: 'american', name: 'Broccoli Cheddar Soup', image: null,
     desc: 'A thick, velvety soup loaded with broccoli and sharp cheddar.' },
-  { category: 'mains', name: 'Black Bean Burgers with Tuna Mac', image: 'assets/images/web/bb-on-rice-burgers-tunamac-brocolli.JPG',
+  { category: 'american', name: 'Black Bean Burgers with Tuna Mac', image: 'assets/images/web/bb-on-rice-burgers-tunamac-brocolli.JPG',
     desc: 'House-made black bean patties alongside a creamy tuna macaroni salad.' },
-  { category: 'mains', name: 'Black Bean Burgers, Rice, Deviled Eggs & Broccoli', image: 'assets/images/web/black-bean-burgers-on-rice.JPG',
+  { category: 'american', name: 'Black Bean Burgers, Rice, Deviled Eggs & Broccoli', image: 'assets/images/web/black-bean-burgers-on-rice.JPG',
     desc: 'Seasoned black bean patties over rice with steamed broccoli and classic deviled eggs on the side.' },
-  { category: 'mains', name: 'Grilled Chicken Alfredo & Broccoli', image: null,
+  { category: 'pasta', name: 'Grilled Chicken Alfredo & Broccoli', image: null,
     desc: 'Fettuccine Alfredo with grilled chicken and broccoli florets.' },
-  { category: 'mains', name: 'Katsu Chicken, Spinach & Rice', image: null,
+  { category: 'asian', name: 'Katsu Chicken, Spinach & Rice', image: null,
     desc: 'Crispy panko-breaded chicken cutlet over white rice with wilted sesame spinach.' },
-  { category: 'mains', name: 'Five Guys Burgers & Fries', image: null,
+  { category: 'american', name: 'Five Guys Burgers & Fries', image: null,
     desc: 'Indulgent, loaded burgers with hand-cut or curly fries. A treat night.' },
-  { category: 'mains', name: 'Roast Beef, Mashed Potatoes & Green Beans', image: null,
+  { category: 'american', name: 'Roast Beef, Mashed Potatoes & Green Beans', image: null,
     desc: 'A Sunday roast done right — tender beef, silky mash, and buttered green beans.' },
-  { category: 'mains', name: 'Steak à Poivre, Garlic Roasted Potatoes & Caprese', image: null,
+  { category: 'american', name: 'Steak à Poivre, Garlic Roasted Potatoes & Caprese', image: null,
     desc: 'A pepper-crusted steak with a brandy cream sauce, alongside crispy potatoes and a fresh caprese salad.' },
-  { category: 'mains', name: 'Grilled Shrimp Tacos with Mango Salsa', image: null,
+  { category: 'mexican', name: 'Grilled Shrimp Tacos with Mango Salsa', image: null,
     desc: 'Charred shrimp tacos with a sweet mango salsa, black beans, and cilantro lime rice.' },
-  { category: 'mains', name: 'That Crab Pasta', image: null,
+  { category: 'pasta', name: 'That Crab Pasta', image: null,
     desc: 'A rich, indulgent pasta with crab meat and a light cream sauce. A special occasion dish.' },
-  { category: 'mains', name: 'Swedish Meatballs over Pasta', image: 'assets/images/web/swedish-meatballs-cobb-salad.jpeg',
+  { category: 'pasta', name: 'Swedish Meatballs over Pasta', image: 'assets/images/web/swedish-meatballs-cobb-salad.jpeg',
     desc: 'Tender, creamy Swedish meatballs served over pasta with a caesar salad on the side.' },
-  { category: 'mains', name: 'Veggie Tostadas', image: null,
+  { category: 'mexican', name: 'Veggie Tostadas', image: null,
     desc: 'Crispy corn tostadas with seasoned beans, fresh vegetables, and a tangy crema.' },
-  { category: 'mains', name: 'Grilled Fish, Mashed Potatoes & Green Beans', image: 'assets/images/web/grilled-fish-mashed-potatoes-greenbeans.JPG',
+  { category: 'fresh', name: 'Grilled Fish, Mashed Potatoes & Green Beans', image: 'assets/images/web/grilled-fish-mashed-potatoes-greenbeans.JPG',
     desc: 'Simply grilled fish over creamy mashed potatoes with buttered green beans.' },
-  { category: 'mains', name: 'Grilled Fish with Jamaican Cabbage & Baked Potato', image: 'assets/images/web/grilled-fish-jamaican-cabbage.jpeg',
+  { category: 'fresh', name: 'Grilled Fish with Jamaican Cabbage & Baked Potato', image: 'assets/images/web/grilled-fish-jamaican-cabbage.jpeg',
     desc: 'Seasoned grilled fish alongside boldly spiced Jamaican-style cabbage and a loaded baked potato.' },
-  { category: 'mains', name: "Fried Chicken Strips, Mac n' Cheese & Broccoli", image: null,
+  { category: 'american', name: "Fried Chicken Strips, Mac n' Cheese & Broccoli", image: null,
     desc: 'Crispy fried chicken strips alongside classic mac and cheese and steamed broccoli.' },
-  { category: 'mains', name: 'Papas Tacos, Rice & Beans', image: 'assets/images/web/tacos-de-papa.jpeg',
+  { category: 'mexican', name: 'Papas Tacos, Rice & Beans', image: 'assets/images/web/tacos-de-papa.jpeg',
     desc: 'Crispy potato tacos with salsa and cream, served with rice and beans. A family favorite.' },
-  { category: 'mains', name: 'Grilled Chicken Carb Bowl', image: 'assets/images/web/chicken-carb-bowl.jpeg',
+  { category: 'fresh', name: 'Grilled Chicken Carb Bowl', image: 'assets/images/web/chicken-carb-bowl.jpeg',
     desc: 'Grilled chicken over a hearty base of roasted potatoes, corn, and rice.' },
-  { category: 'mains', name: 'Chicken & Broccoli Ramen', image: null,
+  { category: 'asian', name: 'Chicken & Broccoli Ramen', image: null,
     desc: 'Rich ramen broth with chicken, broccoli, soft-boiled egg, and noodles.' },
-  { category: 'mains', name: 'Farmers Platter', image: null,
+  { category: 'american', name: 'Farmers Platter', image: null,
     desc: 'A generous spread of seasonal vegetables, meats, and sides. The everything plate.' },
-  { category: 'mains', name: 'Fried Catfish & Cornbread', image: 'assets/images/web/fried-catfish-cornbread.JPG',
+  { category: 'southern', name: 'Fried Catfish & Cornbread', image: 'assets/images/web/fried-catfish-cornbread.JPG',
     desc: 'Crispy cornmeal-crusted catfish alongside a golden wedge of skillet cornbread. Southern comfort at its best.' },
-  { category: 'mains', name: "Crab Cakes with Mac n' Cheese", image: 'assets/images/web/crab-cakes-mac.JPG',
+  { category: 'american', name: "Crab Cakes with Mac n' Cheese", image: 'assets/images/web/crab-cakes-mac.JPG',
     desc: 'Pan-seared crab cakes with a crispy crust alongside creamy macaroni and cheese.' },
-  { category: 'mains', name: 'Fish & Chips', image: 'assets/images/web/fish-n-chips.JPG',
+  { category: 'american', name: 'Fish & Chips', image: 'assets/images/web/fish-n-chips.JPG',
     desc: 'Beer-battered fish and thick-cut chips. A classic done right.' },
-  { category: 'mains', name: 'Arroz al Horno', image: 'assets/images/web/arroz-al-horno.JPG',
+  { category: 'spanish', name: 'Arroz al Horno', image: 'assets/images/web/arroz-al-horno.JPG',
     desc: 'A Spanish baked rice dish with sausage, chickpeas, and tomato — crusty on top, tender underneath.' },
-  { category: 'mains', name: 'Arroz al Horno with Scallops', image: 'assets/images/web/arroz-al-horno-scallops.JPG',
+  { category: 'spanish', name: 'Arroz al Horno with Scallops', image: 'assets/images/web/arroz-al-horno-scallops.JPG',
     desc: 'The Spanish baked rice, elevated with seared scallops on top. A special occasion version.' },
-  { category: 'mains', name: "Fried Halibut, Mac n' Cheese & Broccoli", image: 'assets/images/web/fried-halibut-mac-brocolli.JPG',
+  { category: 'american', name: "Fried Halibut, Mac n' Cheese & Broccoli", image: 'assets/images/web/fried-halibut-mac-brocolli.JPG',
     desc: 'Crispy fried halibut alongside creamy mac and cheese and steamed broccoli.' },
-  { category: 'mains', name: 'Black Bean Burgers with Mac & Brussels Sprouts', image: 'assets/images/web/black-bean-burgers-mac-sprouts.JPG',
+  { category: 'american', name: 'Black Bean Burgers with Mac & Brussels Sprouts', image: 'assets/images/web/black-bean-burgers-mac-sprouts.JPG',
     desc: 'Seasoned black bean patties alongside creamy mac and cheese and roasted brussels sprouts.' },
-  { category: 'mains', name: 'Black Bean Burgers with Rice, Asparagus & Mac', image: 'assets/images/web/bb-burgers-rice-asparagus-mac.jpeg',
+  { category: 'american', name: 'Black Bean Burgers with Rice, Asparagus & Mac', image: 'assets/images/web/bb-burgers-rice-asparagus-mac.jpeg',
     desc: 'House-made black bean burgers over white rice with roasted asparagus and a side of mac and cheese.' },
-  { category: 'mains', name: 'Fried Shrimp, Mashed Potatoes & Broccoli', image: 'assets/images/web/fried-shrimp-mashed-p-brocolli.JPG',
+  { category: 'american', name: 'Fried Shrimp, Mashed Potatoes & Broccoli', image: 'assets/images/web/fried-shrimp-mashed-p-brocolli.JPG',
     desc: 'Crispy golden fried shrimp alongside creamy mashed potatoes and steamed broccoli.' },
-  { category: 'mains', name: 'Veggie Fideuà with Roasted Potatoes', image: 'assets/images/web/veggie-fideuau-roasted-pots.JPG',
+  { category: 'spanish', name: 'Veggie Fideuà with Roasted Potatoes', image: 'assets/images/web/veggie-fideuau-roasted-pots.JPG',
     desc: 'Another round of the Spanish noodle classic, paired with crispy roasted potatoes instead of broccoli.' },
-  { category: 'mains', name: 'Tuna Sandwich', image: 'assets/images/web/tuna-sandwhich.JPG',
+  { category: 'american', name: 'Tuna Sandwich', image: 'assets/images/web/tuna-sandwhich.JPG',
     desc: 'A good old-fashioned tuna salad sandwich. Simple, satisfying, and better than it has any right to be.' },
-  { category: 'mains', name: 'Broccoli Spaghetti with Garlic Shrimp', image: 'assets/images/web/broccoli-spaghetti-garlic-shrimp.jpeg',
+  { category: 'pasta', name: 'Broccoli Spaghetti with Garlic Shrimp', image: 'assets/images/web/broccoli-spaghetti-garlic-shrimp.jpeg',
     desc: 'Garlicky spaghetti with roasted broccoli, finished with pan-seared shrimp.' },
-  { category: 'mains', name: "Burger Steaks with Mac n' Cheese & Asparagus", image: 'assets/images/web/burger-steaks-mac-asparagus.jpeg',
+  { category: 'american', name: "Burger Steaks with Mac n' Cheese & Asparagus", image: 'assets/images/web/burger-steaks-mac-asparagus.jpeg',
     desc: 'Pan-seared burger steaks alongside creamy mac and cheese and roasted asparagus.' },
-  { category: 'mains', name: 'Burger Steaks with Rice, Deviled Eggs & Corn', image: 'assets/images/web/burger-steaks-rice-deviled-eggs-corncobb.JPG',
+  { category: 'american', name: 'Burger Steaks with Rice, Deviled Eggs & Corn', image: 'assets/images/web/burger-steaks-rice-deviled-eggs-corncobb.JPG',
     desc: 'Thick burger steaks served over white rice with classic deviled eggs and a buttered corn cob.' },
-  { category: 'mains', name: 'Black Bean Burgers with Plantain Chips', image: 'assets/images/web/black-bean-burgers-plantain-chips.JPG',
+  { category: 'american', name: 'Black Bean Burgers with Plantain Chips', image: 'assets/images/web/black-bean-burgers-plantain-chips.JPG',
     desc: 'Seasoned black bean patties served alongside crispy fried plantain chips.' },
-  { category: 'mains', name: 'Black Bean Burgers with Rice & Potato Salad', image: 'assets/images/web/black-bean-burgers-rice-potato-salad-broccolli.JPG',
+  { category: 'american', name: 'Black Bean Burgers with Rice & Potato Salad', image: 'assets/images/web/black-bean-burgers-rice-potato-salad-broccolli.JPG',
     desc: 'House-made black bean burgers over white rice with creamy potato salad and steamed broccoli.' },
-  { category: 'mains', name: 'Fried Rice with Bang Bang Shrimp', image: 'assets/images/web/fried-rice-bang-bang-shrimp.JPG',
+  { category: 'asian', name: 'Fried Rice with Bang Bang Shrimp', image: 'assets/images/web/fried-rice-bang-bang-shrimp.JPG',
     desc: 'Wok-fried rice alongside crispy shrimp tossed in a creamy, spicy bang bang sauce.' },
-  { category: 'mains', name: 'Fried Rice with Firecracker Shrimp', image: 'assets/images/web/fried-rice-firecracker-shrimp.JPG',
+  { category: 'asian', name: 'Fried Rice with Firecracker Shrimp', image: 'assets/images/web/fried-rice-firecracker-shrimp.JPG',
     desc: 'Fried rice paired with boldly spiced firecracker shrimp — a little heat, a lot of flavor.' },
-  { category: 'mains', name: 'Fried Shrimp Tacos', image: 'assets/images/web/fried-shrimp-tacos.JPG',
+  { category: 'mexican', name: 'Fried Shrimp Tacos', image: 'assets/images/web/fried-shrimp-tacos.JPG',
     desc: 'Crispy fried shrimp tucked into warm tortillas with slaw, salsa, and a squeeze of lime.' },
-  { category: 'mains', name: 'Grilled Shrimp Burrito Bowl', image: 'assets/images/web/grilled-shrimp-burrito-bowl.JPG',
+  { category: 'mexican', name: 'Grilled Shrimp Burrito Bowl', image: 'assets/images/web/grilled-shrimp-burrito-bowl.JPG',
     desc: 'Charred shrimp over cilantro lime rice with black beans, corn, pico, and crema.' },
-  { category: 'mains', name: 'Shrimp Paella', image: 'assets/images/web/shrimp-paella.JPG',
+  { category: 'spanish', name: 'Shrimp Paella', image: 'assets/images/web/shrimp-paella.JPG',
     desc: 'A classic Spanish paella with saffron rice, tender shrimp, and a golden socarrat crust.' },
-  { category: 'mains', name: "Shrimp Po' Boy with Red Beans & Rice", image: 'assets/images/web/shrimp-po-boy-red-beans-rice.JPG',
+  { category: 'southern', name: "Shrimp Po' Boy with Red Beans & Rice", image: 'assets/images/web/shrimp-po-boy-red-beans-rice.JPG',
     desc: "A New Orleans-style fried shrimp po' boy with all the dressings, alongside red beans and rice." },
-  { category: 'mains', name: '10-Minute Cherry Tomato Pasta', image: 'assets/images/web/10minute-cherry-tomato-pasta.jpeg',
+  { category: 'pasta', name: '10-Minute Cherry Tomato Pasta', image: 'assets/images/web/10minute-cherry-tomato-pasta.jpeg',
     desc: 'A fast weeknight pasta with burst cherry tomatoes, garlic, and olive oil. On the table in ten minutes.' },
-  { category: 'mains', name: 'Chimichangas', image: 'assets/images/web/chimichangas.JPG',
+  { category: 'mexican', name: 'Chimichangas', image: 'assets/images/web/chimichangas.JPG',
     desc: 'Crispy deep-fried burritos stuffed with seasoned meat and cheese, served with salsa and sour cream.' },
-  { category: 'mains', name: 'Carne Asada Chips', image: 'assets/images/web/carne-asada-chips.jpeg',
+  { category: 'mexican', name: 'Carne Asada Chips', image: 'assets/images/web/carne-asada-chips.jpeg',
     desc: 'Crispy tortilla chips loaded with grilled carne asada, melted cheese, guacamole, and crema.' },
 
   // ── Sides ──
@@ -358,15 +372,14 @@ visibleDishes.forEach(d => { dishBySlug[toSlug(d.name)] = d; });
 // ── Render ─────────────────────────────────────────────────────────────────
 const root = document.getElementById('menu-root');
 
-const categories = [...new Set(visibleDishes.map(d => d.category))];
+const sections = SECTIONS.filter(s => visibleDishes.some(d => d.category === s.id));
 
-categories.forEach(cat => {
+sections.forEach(({ id: cat, label }) => {
   const section = document.createElement('section');
   section.className = 'menu-section';
   section.id = cat;
   section.dataset.category = cat;
 
-  const label = cat.charAt(0).toUpperCase() + cat.slice(1);
   section.innerHTML = `
     <div class="section-header">
       <h2 class="section-title">${label}</h2>
@@ -418,12 +431,18 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // ── Category filter ────────────────────────────────────────────────────────
+const filterBar = document.querySelector('.filter-bar');
+sections.forEach(({ id, label }) => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn';
+  btn.dataset.filter = id;
+  btn.textContent = label;
+  filterBar.appendChild(btn);
+});
+
 const filterBtns = document.querySelectorAll('.filter-btn');
 
 filterBtns.forEach(btn => {
-  // Hide filters for categories with nothing to show
-  btn.hidden = btn.dataset.filter !== 'all' && !categories.includes(btn.dataset.filter);
-
   btn.addEventListener('click', () => {
     filterBtns.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -465,7 +484,7 @@ function showRecipe(dish) {
       <div class="recipe-hero${dish.image ? '' : ' no-image'}">
         ${heroHtml}
         <div class="recipe-hero-overlay">
-          <span class="recipe-category-badge">${dish.category}</span>
+          <span class="recipe-category-badge">${SECTIONS.find(s => s.id === dish.category).label}</span>
           <h1 class="recipe-title">${dish.name}</h1>
           <p class="recipe-hero-desc">${dish.desc}</p>
         </div>
